@@ -87,6 +87,8 @@ services:
       TICKETS_AUTH_INTERNAL_SECRET: ${TICKETS_AUTH_INTERNAL_SECRET:?set-in-env}
       ACADEMIC_UPSTREAM: http://academic:3002
       PAYMENTS_UPSTREAM: http://payments:3007
+      PUBLIC_APP_ORIGIN: ${PUBLIC_APP_ORIGIN:-https://sistema-idiomas.uprit.edu.pe}
+      PUBLIC_API_ORIGIN: ${PUBLIC_API_ORIGIN:-https://sistema-idiomas.uprit.edu.pe}
       ATTENDANCE_GRADES_UPSTREAM: http://attendance-grades:3005
       STUDENTS_UPSTREAM: http://students:3003
       ENROLLMENT_UPSTREAM: http://enrollment:3004
@@ -288,6 +290,18 @@ services:
       PAYMENTS_PORT: 3007
       PAYMENTS_DATABASE_URL: postgresql://payments_user:${PAYMENTS_DB_PASSWORD:?set-in-env}@postgres:5432/${POSTGRES_DB}?schema=payments
       PAYMENTS_INTERNAL_SECRET: ${PAYMENTS_INTERNAL_SECRET:?set-in-env}
+      ENROLLMENT_INTERNAL_SECRET: ${ENROLLMENT_INTERNAL_SECRET:?set-in-env}
+      ENROLLMENT_UPSTREAM: http://enrollment:3004
+      NIUBIZ_ENV: ${NIUBIZ_ENV:-sandbox}
+      NIUBIZ_MERCHANT_ID: ${NIUBIZ_MERCHANT_ID:-}
+      NIUBIZ_USER: ${NIUBIZ_USER:-}
+      NIUBIZ_PASSWORD: ${NIUBIZ_PASSWORD:-}
+      NIUBIZ_WEBHOOK_SECRET: ${NIUBIZ_WEBHOOK_SECRET:-}
+      NUBEFACT_BASE_URL: ${NUBEFACT_BASE_URL:-https://api.nubefact.com/api/v1}
+      NUBEFACT_ROUTE: ${NUBEFACT_ROUTE:-}
+      NUBEFACT_SERIES: ${NUBEFACT_SERIES:-BBB1}
+      NUBEFACT_TAX: ${NUBEFACT_TAX:-included}
+    networks: [internal, egress]
     expose: ['3007']
 
   payments-migrate:
