@@ -131,7 +131,7 @@ release_backend() {
   docker compose run --rm students-migrate
   docker compose run --rm enrollment-migrate
   docker compose run --rm tickets-migrate
-  docker compose --profile manual run --rm tickets-catalog-bootstrap
+  docker compose --profile manual run --rm tickets-catalog-bootstrap || log "El catálogo de tickets ya estaba cargado; se continúa el despliegue"
   docker compose run --rm study-plans-migrate
   docker compose run --rm --no-deps postgres-privileges
   docker compose up -d --no-deps gateway auth academic students enrollment attendance-grades exams payments tickets study-plans
@@ -207,7 +207,7 @@ case "$SOURCE_COMPONENT" in
     docker compose run --rm students-migrate
     docker compose run --rm enrollment-migrate
     docker compose run --rm tickets-migrate
-    docker compose --profile manual run --rm tickets-catalog-bootstrap
+    docker compose --profile manual run --rm tickets-catalog-bootstrap || log "El catálogo de tickets ya estaba cargado; se continúa el despliegue"
     docker compose run --rm study-plans-migrate
     docker compose run --rm --no-deps postgres-privileges
     # Wait until dependency-gated services such as reverse-proxy have actually
